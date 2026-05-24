@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Resgate Rápido | Guincho & Reboque 24h</title>
+    
+    <!-- Google Search Console Verificação - Adicione seu código de verificação aqui -->
+    <meta name="google-site-verification" content="AQUI_COLOQUE_SEU_CODIGO_DE_VERIFICACAO">
+    <!-- Substitua "AQUI_COLOQUE_SEU_CODIGO_DE_VERIFICACAO" pelo código fornecido pelo Google Search Console -->
+    
+    <!-- Font Awesome 6 (CDN externo para ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f5f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Fonte adicional via Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Montserrat:wght@500;600;700;800&display=swap');
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .header {
+            background: #0b1c2c;
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFC857, #FFA01E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #b3cdff;
+            display: block;
+            letter-spacing: 0;
+        }
+
+        .nav-links a {
+            color: #eef4ff;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFC857;
+        }
+        .btn-whatsapp-nav {
+            background: #25D366;
+            padding: 8px 18px;
+            border-radius: 60px;
+            color: white !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .btn-whatsapp-nav:hover {
+            background: #20b859;
+            transform: scale(1.02);
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(107deg, #0f2c3f 0%, #1a3a4f 100%);
+            color: white;
+            padding: 70px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-content h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+        .hero-badge {
+            background: rgba(255,200,87,0.2);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 30px;
+        }
+        .stat-item h4 {
+            font-size: 1.8rem;
+            color: #FFC857;
+        }
+        .hero-image {
+            flex: 0.9;
+            text-align: center;
+        }
+        .hero-image i {
+            font-size: 12rem;
+            color: #FFC857;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.2));
+        }
+
+        /* serviços */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 55px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #FFC857;
+            display: block;
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+            flex: 1 1 260px;
+            max-width: 280px;
+            border: 1px solid #eef2f8;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -14px rgba(0,0,0,0.15);
+            border-color: #FFC857;
+        }
+        .service-icon {
+            font-size: 3.2rem;
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .service-card p {
+            color: #4a627a;
+        }
+
+        /* diferenciais */
+        .diferenciais {
+            background: #ffffff;
+            border-top: 1px solid #eef2f8;
+            border-bottom: 1px solid #eef2f8;
+        }
+        .diff-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .diff-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+        }
+        .diff-item i {
+            font-size: 2.4rem;
+            background: #fef3e2;
+            padding: 16px;
+            border-radius: 60px;
+            color: #FF8C42;
+        }
+        .diff-item h4 {
+            margin: 16px 0 8px;
+        }
+
+        /* formulário + mapa fictício */
+        .form-section {
+            background: #f0f4fa;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        .form-box {
+            flex: 1.2;
+            padding: 42px 36px;
+        }
+        .info-box {
+            flex: 1;
+            background: #0b1c2c;
+            color: white;
+            padding: 42px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cfdfed;
+            border-radius: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+            background: #fff;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #FFA01E;
+            box-shadow: 0 0 0 3px rgba(255,160,30,0.2);
+        }
+        .btn-submit {
+            background: #FF8C42;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-submit:hover {
+            background: #e67e22;
+            transform: scale(1.01);
+        }
+        .whatsapp-btn-form {
+            background: #25D366;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-btn-form:hover {
+            background: #1da959;
+            transform: scale(1.01);
+        }
+        .info-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .info-detail {
+            margin: 24px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .info-detail p i {
+            width: 28px;
+            color: #FFC857;
+        }
+        .footer {
+            background: #071725;
+            color: #bbd1ea;
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+        }
+        
+        /* ========== BOTÃO FLUTUANTE DO WHATSAPP ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #1da959;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: none;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* Tooltip do botão flutuante */
+        .whatsapp-float::before {
+            content: "Atendimento 24h";
+            position: absolute;
+            right: 75px;
+            background: #1e2a3e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+        
+        .whatsapp-float:hover::before {
+            opacity: 1;
+            visibility: visible;
+            right: 85px;
+        }
+        
+        @media (max-width: 580px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 780px) {
+            .hero-content h2 { font-size: 2.2rem; }
+            .hero-image i { font-size: 7rem; }
+            .nav-links a { margin-left: 15px; font-size: 0.9rem;}
+            .btn-whatsapp-nav { padding: 6px 12px;}
+            .form-box, .info-box { padding: 28px 24px; }
+        }
+        
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e2a3e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .highlight {
+            color: #FFC857;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <h1>RESGATE RÁPIDO</h1>
+            <span>Guincho 24h · Reboque especializado</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="active">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+            <!-- Link WhatsApp atualizado para +55 84 99697-4417 (São Paulo) -->
+            <a href="https://wa.me/+5584996974417" target="_blank" class="btn-whatsapp-nav"><i class="fab fa-whatsapp"></i> Urgência</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero / home -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-clock"></i> Plantão 24h · Atendimento imediato</div>
+                <h2>Guincho e reboque <span class="highlight">a qualquer hora</span>, onde você estiver</h2>
+                <p>Atendemos toda a região metropolitana de São Paulo com frota moderna, seguro incluso e equipe treinada. Seja pane seca, acidente ou falha mecânica, estamos a minutos de você.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h4>< 30 min</h4><span>Tempo médio</span></div>
+                    <div class="stat-item"><h4>100%</h4><span>Cobertura urbana</span></div>
+                    <div class="stat-item"><h4>24/7</h4><span>Disponibilidade total</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-truck-ramp-box"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="section">
+        <div class="container">
+            <h2 class="section-title">Nossos serviços especializados</h2>
+            <div class="cards-grid">
+                <div class="service-card"><div class="service-icon"><i class="fas fa-car-crash"></i></div><h3>Guincho Leve</h3><p>Para automóveis, pick-ups e utilitários. Içamento seguro com cegonha ou prancha.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-truck-moving"></i></div><h3>Reboque Pesado</h3><p>Caminhões, vans e máquinas pesadas. Equipamentos de alta capacidade.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-gas-pump"></i></div><h3>Pane Seca / Elétrica</h3><p>Recarga de bateria, combustível emergencial e pequenos reparos no local.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-road"></i></div><h3>Atendimento 24h</h3><p>Madrugada, feriados ou finais de semana — estamos de plantão sempre.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="diferenciais">
+        <div class="container section" style="padding: 60px 0;">
+            <h2 class="section-title">Por que escolher a Resgate Rápido?</h2>
+            <div class="diff-grid">
+                <div class="diff-item"><i class="fas fa-shield-alt"></i><h4>Seguro Incluso</h4><p>Proteção para seu veículo durante o transporte</p></div>
+                <div class="diff-item"><i class="fas fa-map-marked-alt"></i><h4>Rastreamento em tempo real</h4><p>Acompanhe o guincho pelo app e SMS</p></div>
+                <div class="diff-item"><i class="fas fa-dollar-sign"></i><h4>Preço justo</h4><p>Orçamento transparente sem taxas escondidas</p></div>
+                <div class="diff-item"><i class="fas fa-headset"></i><h4>Suporte humanizado</h4><p>Central 24h para auxílio imediato</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário + Contato (com link do WhatsApp atualizado para +5584996974417) -->
+    <section id="contato" class="form-section section">
+        <div class="container">
+            <h2 class="section-title">Solicite atendimento imediato</h2>
+            <div class="contact-wrapper">
+                <div class="form-box">
+                    <h3 style="margin-bottom: 20px;">Peça seu guincho agora</h3>
+                    <p style="margin-bottom: 24px;">Preencha o formulário e nossa equipe retornará em instantes. <strong>Atendimento emergencial via WhatsApp também disponível.</strong></p>
+                    <form id="emergencyForm">
+                        <div class="form-group">
+                            <input type="text" id="nome" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="telefone" placeholder="Telefone com DDD" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="localizacao" placeholder="Endereço ou ponto de referência (ex: Av. Paulista, 1000)" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="tipoServico">
+                                <option value="guincho leve">Guincho leve (carro/moto)</option>
+                                <option value="reboque pesado">Reboque pesado (caminhão)</option>
+                                <option value="pane seca">Pane seca / Bateria</option>
+                                <option value="outro">Outro problema</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" id="mensagem" placeholder="Detalhes adicionais (modelo do veículo, situação...)"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar solicitação</button>
+                    </form>
+                    <!-- Link do WhatsApp atualizado conforme solicitado: +55 84 99697-4417 -->
+                    <a href="https://wa.me/+5584996974417" target="_blank" class="whatsapp-btn-form">
+                        <i class="fab fa-whatsapp fa-lg"></i> Falar agora no WhatsApp (urgente)
+                    </a>
+                    <p style="font-size: 0.75rem; text-align: center; margin-top: 18px; color: #5f7f9e;">* Ao enviar, você concorda com nossa política de privacidade. Resposta rápida via chat.</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-phone-alt"></i> Contato direto</h3>
+                    <div class="info-detail">
+                        <p><i class="fas fa-clock"></i> 24 horas · 7 dias por semana</p>
+                        <p><i class="fas fa-map-pin"></i> Área de cobertura: Grande São Paulo, ABC, Zona Sul, Zona Norte, Osasco, Guarulhos e região metropolitana.</p>
+                        <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> +55 (11) 99697-4417</p>
+                        <p><i class="fas fa-envelope"></i> suporte@resgaterapido.com.br</p>
+                    </div>
+                    <div style="margin-top: 20px; background: #1f3545; border-radius: 24px; padding: 15px; text-align: center;">
+                        <i class="fas fa-check-circle" style="color: #FFC857;"></i> <strong>Atendimento com prioridade</strong><br>
+                        Ligue ou chame no WhatsApp para deslocamento imediato.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p><i class="fas fa-tow-truck"></i> RESGATE RÁPIDO GUINCHO E REBOQUE – CNPJ 39.215.778/0001-90</p>
+        <p style="margin-top: 12px;">© 2025 | Profissionalismo, rapidez e segurança para você e seu veículo.</p>
+        <p style="margin-top: 8px;"><a href="https://wa.me/+5584996974417" style="color:#FFC857; text-decoration: none;">Emergência 24h: clique e acione o guincho via WhatsApp</a></p>
+    </div>
+</footer>
+
+<!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+<a href="https://wa.me/+5584996974417" target="_blank" class="whatsapp-float" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Toast de notificação -->
+<div id="toastMsg" class="toast-msg">
+    <i class="fas fa-check-circle" style="color:#25D366;"></i> <span id="toastText">Solicitação enviada!</span>
+</div>
+
+<script>
+    (function() {
+        // Máscara simples para telefone (melhora experiência)
+        const telefoneInput = document.getElementById('telefone');
+        if(telefoneInput) {
+            telefoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 11) value = value.slice(0,11);
+                if (value.length > 10) {
+                    value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                } else if (value.length > 5) {
+                    value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                } else if (value.length > 2) {
+                    value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+                } else if (value.length > 0) {
+                    value = value.replace(/^(\d*)/, '($1');
+                }
+                e.target.value = value;
+            });
+        }
+
+        // Função toast (notificações)
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMsg');
+            const toastSpan = document.getElementById('toastText');
+            if(!toast) return;
+            toastSpan.innerText = message;
+            if(isError) {
+                toast.style.background = "#b91c1c";
+                const icon = toast.querySelector('i');
+                if(icon) icon.style.color = "#ffb4a2";
+            } else {
+                toast.style.background = "#1e2a3e";
+                const icon = toast.querySelector('i');
+                if(icon) icon.style.color = "#25D366";
+            }
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if(!isError && toast) toast.style.background = "#1e2a3e";
+                }, 200);
+            }, 3500);
+        }
+
+        // FORMULÁRIO: ao enviar, monta mensagem personalizada e redireciona para WhatsApp (número atualizado +5584996974417)
+        const form = document.getElementById('emergencyForm');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nome = document.getElementById('nome').value.trim();
+                const telefone = document.getElementById('telefone').value.trim();
+                const localizacao = document.getElementById('localizacao').value.trim();
+                const tipoServico = document.getElementById('tipoServico').value;
+                const mensagemAdicional = document.getElementById('mensagem').value.trim();
+                
+                if(!nome || !telefone || !localizacao) {
+                    showToast('Por favor, preencha nome, telefone e localização.', true);
+                    return;
+                }
+                
+                // Construir mensagem para WhatsApp com escape correto
+                let msg = `🆘 *SOLICITAÇÃO DE GUINCHO - RESGATE RÁPIDO*%0A`;
+                msg += `👤 Nome: ${encodeURIComponent(nome)}%0A`;
+                msg += `📞 Telefone: ${encodeURIComponent(telefone)}%0A`;
+                msg += `📍 Local: ${encodeURIComponent(localizacao)}%0A`;
+                msg += `🔧 Serviço: ${encodeURIComponent(tipoServico)}%0A`;
+                if(mensagemAdicional) {
+                    msg += `📝 Detalhes: ${encodeURIComponent(mensagemAdicional)}%0A`;
+                }
+                msg += `%0A🚨 *ATENDIMENTO URGENTE* - Aguardo contato.`;
+                
+                // link whatsapp com o número atualizado para São Paulo (11)
+                const whatsappURL = `https://wa.me/+5584996974417?text=${msg}`;
+                
+                showToast('Redirecionando para o WhatsApp com seus dados...');
+                setTimeout(() => {
+                    window.open(whatsappURL, '_blank');
+                }, 600);
+            });
+        }
+        
+        // Navegação suave entre seções (âncoras)
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    // atualizar active class
+                    navLinks.forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                } else if (href && (href.includes('wa.me') || href.includes('whatsapp'))) {
+                    // não interrompe links externos do WhatsApp
+                    return;
+                } else {
+                    // outro link externo (seguro)
+                    return;
+                }
+            });
+        });
+        
+        // Scroll spy: destaca seção ativa no menu
+        const sections = ['home', 'servicos', 'contato'];
+        function setActiveBasedOnScroll() {
+            const scrollPosition = window.scrollY + 130;
+            let currentSection = '';
+            for(let i = 0; i < sections.length; i++) {
+                const section = document.getElementById(sections[i]);
+                if(section) {
+                    const offsetTop = section.offsetTop;
+                    const offsetHeight = section.offsetHeight;
+                    if(scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        currentSection = sections[i];
+                        break;
+                    }
+                }
+            }
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if(linkHref && linkHref === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', setActiveBasedOnScroll);
+        window.addEventListener('load', setActiveBasedOnScroll);
+        
+        // Garantir que todos os links do WhatsApp tenham target blank e número correto
+        const allWhatsLinks = document.querySelectorAll('.whatsapp-btn-form, .btn-whatsapp-nav, .footer a[href*="wa.me"], .whatsapp-float');
+        allWhatsLinks.forEach(link => {
+            if(link.getAttribute('href') && link.getAttribute('href').includes('wa.me')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    })();
+</script>
+</body>
+</html>
